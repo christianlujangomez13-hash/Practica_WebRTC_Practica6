@@ -1,16 +1,16 @@
 
-// Cargar las variables privadas del archivo .env
+// Cargar las variables de entorno
 require("dotenv").config();
 
 // Importar Express y CORS
 const express = require("express");
 const cors = require("cors");
 
-// Crear el servidor y configurar el puerto
+// Crear servidor
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Permitir solicitudes desde nuestra aplicación
+// Permitir solicitudes desde la aplicación
 app.use(cors({
     origin: [
         "http://127.0.0.1:5000",
@@ -21,91 +21,58 @@ app.use(cors({
     allowedHeaders: ["Content-Type"]
 }));
 
-// Obtener los datos privados de Metered
+// Obtener configuración de Metered
 const dominio = process.env.METERED_DOMAIN;
-const secretKey = process.env.METERED_SECRET_KEY;
+const apiKey = process.env.METERED_CREDENTIAL_API_KEY;
 
-// Guardar temporalmente las credenciales generadas
-let configuracionICE = null;
-let fechaExpiracion = 0;
-
-// Verificar que exista la configuración privada
-if (!dominio || !secretKey) {
-    console.error("Faltan las variables de configuración de Metered");
+// Comprobar configuración
+if (!dominio || !apiKey) {
+    console.error("Faltan variables de configuración de Metered");
     process.exit(1);
 }
 
-// Crear credenciales TURN con duración de 48 horas
-async function generarCredenciales() {
-    const respuesta = await fetch(
-        `https://${dominio}/api/v1/turn/credential?secretKey=${encodeURIComponent(secretKey)}`,
-        {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                expiryInSeconds: 172800,
-                label: "Videollamada-WebRTC"
-            })
-        }
-    );
+// Guardar temporalmente los servidores ICE
+let configuracionICE = null;
+let fechaExpiracion = 0;
 
-    if (!respuesta.ok) {
-        const detalle = await respuesta.text();
-        throw new Error("Error al crear credenciales: " + detalle);
+// Obtener servidores ICE de la credencial existente
+async function obtenerConfiguracionICE() {
+
+    // Reutilizar configuración durante una hora
+    if (configuracionICE && Date.now() < fechaExpiracion) {
+        return configuracionICE;
     }
 
-    return await respuesta.json();
-}
-
-// Obtener los servidores ICE de Metered
-async function obtenerServidoresICE(apiKey) {
     const respuesta = await fetch(
         `https://${dominio}/api/v1/turn/credentials?apiKey=${encodeURIComponent(apiKey)}`
     );
 
     if (!respuesta.ok) {
         const detalle = await respuesta.text();
-        throw new Error("Error al obtener servidores ICE: " + detalle);
+        throw new Error("Error al consultar Metered: " + detalle);
     }
 
-    return await respuesta.json();
-}
-
-// Crear o reutilizar las credenciales temporales
-async function obtenerConfiguracionICE() {
-    if (configuracionICE && Date.now() < fechaExpiracion) {
-        return configuracionICE;
-    }
-
-    const credencial = await generarCredenciales();
-
-    if (!credencial.apiKey) {
-        throw new Error("Metered no devolvió la clave de la credencial");
-    }
-
-    const servidoresICE = await obtenerServidoresICE(credencial.apiKey);
+    const servidoresICE = await respuesta.json();
 
     if (!Array.isArray(servidoresICE) || servidoresICE.length === 0) {
         throw new Error("Metered no devolvió servidores ICE válidos");
     }
 
     configuracionICE = servidoresICE;
-    fechaExpiracion = Date.now() + (172800 * 1000);
+    fechaExpiracion = Date.now() + (60 * 60 * 1000);
 
-    console.log("Credenciales TURN generadas correctamente");
+    console.log("Configuración ICE obtenida correctamente");
 
     return configuracionICE;
 }
 
-// Entregar la configuración ICE a la aplicación
+// Entregar configuración ICE a la aplicación
 app.get("/api/ice", async (req, res) => {
     try {
         const servidoresICE = await obtenerConfiguracionICE();
 
         res.json({
-            duracion: 172800,
+            duracion: 3600,
             iceServers: servidoresICE
         });
 
@@ -118,7 +85,7 @@ app.get("/api/ice", async (req, res) => {
     }
 });
 
-// Iniciar el servidor
+// Iniciar servidor
 app.listen(PORT, () => {
     console.log(`Servidor iniciado en el puerto ${PORT}`);
 });
