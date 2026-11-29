@@ -1,4 +1,3 @@
-
 // Importar Firebase y sus servicios
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
@@ -9,7 +8,8 @@ import {
     get,
     update,
     onValue,
-    onChildAdded
+    onChildAdded,
+    push
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
 import {
@@ -164,9 +164,11 @@ async function activarCamara() {
 }
 
 
-// Obtener configuración STUN y TURN desde Node.js
+// Obtener configuración STUN y TURN desde Render
 async function obtenerConfiguracionICE() {
-    const respuesta = await fetch("http://localhost:3000/api/ice");
+    const respuesta = await fetch(
+        "https://practica-webrtc-practica6.onrender.com/api/ice"
+    );
 
     if (!respuesta.ok) {
         throw new Error("No se pudo obtener la configuración TURN");
@@ -227,11 +229,11 @@ function configurarCandidatos(ruta) {
 
         try {
             const candidatoRef = ref(database, ruta);
-            const { push } = await import(
-                "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js"
-            );
 
-            await set(push(candidatoRef), event.candidate.toJSON());
+            await set(
+                push(candidatoRef),
+                event.candidate.toJSON()
+            );
 
         } catch (error) {
             console.error("Error al enviar candidato ICE:", error);
