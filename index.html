@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videollamada WebRTC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Encabezado de la aplicación -->
+    <header>
+        <h1>Videollamada WebRTC</h1>
+        <p>Comunicación en tiempo real entre dos participantes</p>
+    </header>
+
+    <main>
+
+        <!-- Espacios para mostrar los videos -->
+        <section class="videos">
+            <div class="video-container">
+                <h2>Mi cámara</h2>
+                <video id="videoLocal" autoplay muted playsinline></video>
+            </div>
+
+            <div class="video-container">
+                <h2>Compañero</h2>
+                <video id="videoRemoto" autoplay playsinline></video>
+            </div>
+        </section>
+
+        <!-- Controles para crear o entrar a una sala -->
+        <section class="controles">
+            <button id="btnCamara">Activar cámara</button>
+            <button id="btnCrear">Crear sala</button>
+
+            <input id="codigoSala" type="text"
+                   placeholder="Código de la sala">
+
+            <button id="btnUnirse">Unirse a sala</button>
+            <button id="btnFinalizar">Finalizar llamada</button>
+        </section>
+
+        <!-- Información de la sala y estado de conexión -->
+        <section class="informacion">
+            <p id="estado">Estado: Desconectado</p>
+            <p id="codigoGenerado"></p>
+        </section>
+
+    </main>
+
+    <!-- Cargar el programa JavaScript como módulo -->
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Proteger las claves privadas
+.env
+
+# Excluir dependencias de Node.js
+node_modules/

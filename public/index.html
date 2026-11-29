@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videollamada WebRTC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Encabezado -->
+    <header>
+        <h1>Videollamada WebRTC</h1>
+        <p>Comunicación en tiempo real entre dos participantes</p>
+    </header>
+
+    <main>
+
+        <!-- Nombre del participante -->
+        <section class="registro">
+            <label for="nombreUsuario">Tu nombre:</label>
+            <input
+                id="nombreUsuario"
+                type="text"
+                placeholder="Escribe tu nombre"
+                maxlength="30"
+                autocomplete="name"
+            >
+        </section>
+
+        <!-- Videos de los participantes -->
+        <section class="videos">
+
+            <div class="video-container">
+                <h2 id="nombreLocal">Mi cámara</h2>
+                <video id="videoLocal" autoplay muted playsinline></video>
+            </div>
+
+            <div class="video-container">
+                <h2 id="nombreRemoto">Esperando participante</h2>
+                <video id="videoRemoto" autoplay playsinline></video>
+            </div>
+
+        </section>
+
+        <!-- Controles de la videollamada -->
+        <section class="controles">
+
+            <button id="btnCamara">Activar cámara</button>
+            <button id="btnCrear">Crear sala</button>
+
+            <input
+                id="codigoSala"
+                type="text"
+                placeholder="Código de la sala"
+            >
+
+            <button id="btnUnirse">Unirse a sala</button>
+            <button id="btnFinalizar">Finalizar llamada</button>
+
+        </section>
+
+        <!-- Estado y código de sala -->
+        <section class="informacion">
+            <p id="estado">Estado: Desconectado</p>
+            <p id="codigoGenerado"></p>
+        </section>
+
+    </main>
+
+    <!-- Programa JavaScript -->
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>

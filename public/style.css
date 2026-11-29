@@ -1,0 +1,198 @@
+/* Configuración general */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0f172a;
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+}
+
+/* Encabezado */
+header {
+    background-color: #1e293b;
+    padding: 30px 20px;
+    border-bottom: 2px solid #334155;
+}
+
+header h1 {
+    color: #38bdf8;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #cbd5e1;
+    font-size: 16px;
+}
+
+/* Registro del nombre */
+.registro {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 25px 15px 10px;
+    flex-wrap: wrap;
+}
+
+.registro label {
+    font-size: 18px;
+    font-weight: bold;
+    color: #e2e8f0;
+}
+
+/* Campo para escribir el nombre */
+input {
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px solid #334155;
+    background-color: #1e293b;
+    color: white;
+    width: 260px;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #38bdf8;
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+/* Organización de los videos */
+.videos {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 25px;
+    padding: 30px 20px;
+    flex-wrap: wrap;
+}
+
+.video-container {
+    background-color: #1e293b;
+    padding: 18px;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    width: 46%;
+    max-width: 650px;
+    min-width: 300px;
+}
+
+/* Nombres de los participantes */
+.video-container h2 {
+    color: #38bdf8;
+    font-size: 22px;
+    margin-bottom: 15px;
+    padding: 8px;
+}
+
+/* Pantallas de video */
+video {
+    display: block;
+    width: 100%;
+    height: 340px;
+    background-color: #020617;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+/* Controles de la videollamada */
+.controles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 25px 20px;
+}
+
+/* Botones grandes */
+button {
+    background-color: #0284c7;
+    color: white;
+    border: none;
+    padding: 18px 28px;
+    min-width: 190px;
+    min-height: 58px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: bold;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #0369a1;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* Botón para finalizar la llamada */
+#btnFinalizar {
+    background-color: #dc2626;
+}
+
+#btnFinalizar:hover {
+    background-color: #b91c1c;
+}
+
+/* Información de la sala */
+.informacion {
+    margin: 20px;
+    padding: 15px;
+    color: #4ade80;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* Adaptación para celulares y pantallas pequeñas */
+@media (max-width: 700px) {
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .videos {
+        padding: 20px 12px;
+        gap: 18px;
+    }
+
+    .video-container {
+        width: 100%;
+        min-width: 0;
+    }
+
+    video {
+        height: 260px;
+    }
+
+    .controles {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .registro {
+        flex-direction: column;
+    }
+
+    .registro input {
+        width: 100%;
+        max-width: 350px;
+    }
+}
